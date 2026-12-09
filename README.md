@@ -10,7 +10,7 @@ Using Panasonic technical documentation as a case study, Industrial-Instruction 
 
 | Artifact | Link |
 |---|---|
-| Paper | https://arxiv.org/abs/2608.22817 |
+| Paper | [Data in Brief](https://doi.org/10.1016/j.dib.2026.113445) |
 | Dataset | https://huggingface.co/datasets/Parssky/industrial-instruction-dataset |
 | Model (Qwen-generated data) | https://huggingface.co/Parssky/industrial-instruction-qwen4b |
 | Model (Claude-generated data) | https://huggingface.co/Parssky/industrial-instruction-qwen4b-claude |
@@ -51,14 +51,18 @@ This repository intentionally excludes heavy artifacts (datasets, model weights,
 If you use this work, please cite the paper:
 
 ```bibtex
-@misc{bakhtiari2026industrialinstruction,
-      title        = {Industrial-Instruction: An End-to-End Framework for Building Instruction-Tuning and Benchmark Datasets from Industrial Technical Reports},
-      author       = {Parsa Bakhtiari and Hassan Bashiri and Alireza Khalilipour and Masoud Nasiripour and Moharram Challenger},
-      year         = {2026},
-      eprint       = {XXXX.XXXXX},
-      archivePrefix= {arXiv},
-      primaryClass = {cs.CL},
-      url          = {https://arxiv.org/abs/XXXX.XXXXX}
+@article{BAKHTIARI2027113445,
+title = {Industrial-Instruction: A source-grounded question answering dataset from industrial technical reports for training and evaluating large language models},
+journal = {Data in Brief},
+volume = {70},
+pages = {113445},
+year = {2027},
+issn = {2352-3409},
+doi = {https://doi.org/10.1016/j.dib.2026.113445},
+url = {https://www.sciencedirect.com/science/article/pii/S2352340926009911},
+author = {Parsa Bakhtiari and Hassan Bashiri and Alireza Khalilipour and Masoud Nasiripour and Moharram Challenger},
+keywords = {Retrieval-augmented generation, Instruction tuning, Synthetic data generation, Multiple-choice question answering, Technical document processing, Small language models, Optical character recognition},
+abstract = {Industrial technical reports contain high-value knowledge for maintenance, troubleshooting and product engineering, but their heterogeneous structure (dense prose, specifications and tables) makes them difficult to index and reason over with standard retrieval and question-answering pipelines. This article describes Industrial-Instruction, a retrieval-grounded question–answering dataset derived from 906 publicly available industry technical documents comprising 7,525 pages. The source PDFs were collected manually from the manufacturer’s website and converted to Markdown with the Dots.OCR vision–language model, preserving both running text and tabular content; images were discarded so that the released data is purely textual. After removal of empty, near-empty, and duplicate pages, the remaining pages were embedded with EmbeddingGemma and indexed with FAISS to form a semantic knowledge base. Multiple-choice question–answer instances were then synthesized against retrieved evidence from this knowledge base under five explicitly modeled query–document relationships: irrelevant retrieval (r0), single-document support (r1), multi-document support (r2), single-document answer (r3) and multi-document answer (r4). Two parallel versions of the dataset were produced with the identical pipeline, prompts and scenario definitions, differing only in the generator model: one using the open-weight Qwen3-30B-A3B-Instruct model and one using the closed, API-based Claude-Opus-4.6 model. Rule-based filters were applied to both runs to enforce the multiple-choice option structure and answer format, reducing 23,910 raw pairs to 13,557 for the open-weight version and 26,395 raw pairs to 26,252 for the frontier-model version. Each version is distributed with a held-out benchmark split of 1,000 items, balanced across the five scenarios, and each record stores the question, the answer key, five answer options, and the source documents that were retrieved when the item was generated. The data are released in the standard Hugging Face format. They can be reused to instruction-tune and to benchmark retrieval-augmented language models on real industrial documentation, to study robustness to retrieval noise and multi-step evidence integration, and to compare open-weight and frontier models as synthetic data generators under otherwise identical conditions.}
 }
 ```
 
